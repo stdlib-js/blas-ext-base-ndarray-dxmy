@@ -1,4 +1,4 @@
-/**
+/*
 * @license Apache-2.0
 *
 * Copyright (c) 2026 The Stdlib Authors.
@@ -16,25 +16,37 @@
 * limitations under the License.
 */
 
-#ifndef STDLIB_BLAS_EXT_BASE_NDARRAY_DXMY_H
-#define STDLIB_BLAS_EXT_BASE_NDARRAY_DXMY_H
+// TypeScript Version: 4.1
 
-#include "stdlib/ndarray/ctor.h"
+/// <reference types="https://cdn.jsdelivr.net/gh/stdlib-js/types@main/index.d.ts"/>
 
-/*
-* If C++, prevent name mangling so that the compiler emits a binary file having undecorated names, thus mirroring the behavior of a C compiler.
-*/
-#ifdef __cplusplus
-extern "C" {
-#endif
+import { float64ndarray } from '@stdlib/types/ndarray';
 
 /**
 * Multiplies elements of a one-dimensional double-precision floating-point ndarray by the corresponding elements of a second one-dimensional double-precision floating-point ndarray and assigns the results to the second ndarray.
+*
+* ## Notes
+*
+* -   The function expects the following ndarrays:
+*
+*     -   a one-dimensional input ndarray.
+*     -   a one-dimensional output ndarray.
+*
+* @param arrays - array-like object containing ndarrays
+* @returns output ndarray
+*
+* @example
+* var Float64Vector = require( '@stdlib/ndarray-vector-float64' );
+*
+* var x = new Float64Vector( [ 1.0, 2.0, 3.0, 4.0, 5.0 ] );
+* var y = new Float64Vector( [ 2.0, 3.0, 4.0, 5.0, 6.0 ] );
+*
+* var out = dxmy( [ x, y ] );
+* // returns <ndarray>[ 2.0, 6.0, 12.0, 20.0, 30.0 ]
 */
-void stdlib_blas_ext_dxmy( const struct ndarray *arrays[] );
+declare function dxmy( arrays: [ float64ndarray, float64ndarray ] ): float64ndarray;
 
-#ifdef __cplusplus
-}
-#endif
 
-#endif // !STDLIB_BLAS_EXT_BASE_NDARRAY_DXMY_H
+// EXPORTS //
+
+export = dxmy;
